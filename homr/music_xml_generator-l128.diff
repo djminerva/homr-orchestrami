@@ -1,0 +1,11 @@
+--- homr/music_xml_generator.py (L108)
++++ homr/music_xml_generator.py (L128)
+@@ -305,7 +305,7 @@
+         score_instrument.add_child(instrument_sound)
+         score_part.add_child(score_instrument)
+         midi_instrument = mxl.XMLMidiInstrument(id=part_id + "-I1")
+-        midi_instrument.add_child(mxl.XMLMidiChannel(value_=part + 1))
++        midi_instrument.add_child(mxl.XMLMidiChannel(value_=part % 16 + 1))
+         midi_instrument.add_child(mxl.XMLMidiProgram(value_=midi_program))
+         midi_instrument.add_child(mxl.XMLVolume(value_=100))
+         midi_instrument.add_child(mxl.XMLPan(value_=0))

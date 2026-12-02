@@ -1,0 +1,42 @@
+--- homr/music_xml_generator.py (0.7.0)
++++ homr/music_xml_generator.py (L108)
+@@ -468,7 +468,8 @@
+     elif volta.rhythm.startswith("voltaDiscontinue"):
+         ending = mxl.XMLEnding(type="discontinue", number=str(volta_number))
+     else:
+-        raise ValueError("Unknown ending " + str(volta))
++        eprint("WARNING unknown ending left out:", volta)
++        return
+     xml.add_child(ending)
+ 
+ 
+@@ -554,8 +555,10 @@
+             notation.add_child(mxl.XMLTied(type="start"))
+         elif articulation == "tieStop":
+             notation.add_child(mxl.XMLTied(type="stop"))
++        elif articulation == "spiccato":
++            xml_articulations.append(mxl.XMLSpiccato())
+         else:
+-            raise ValueError("Unsupported articulation " + articulation)
++            eprint("WARNING unsupported articulation left out:", articulation)
+ 
+     if tuplet_mark != "":
+         tuplet_xml = mxl.XMLTuplet(type=tuplet_mark)
+@@ -596,7 +599,7 @@
+         notation.add_child(mxl.XMLSlur(type="stop", number=slur_number))
+         notation.add_child(mxl.XMLSlur(type="start", number=slur_number))
+     else:
+-        raise ValueError("Unsupported slur " + slurs)
++        eprint("WARNING unsupported slur left out:", slurs)
+ 
+ 
+ def build_note_or_rest(
+@@ -632,6 +635,8 @@
+     if "G" in model_note.rhythm:
+         note.add_child(mxl.XMLGrace())
+         base_duration = model_duration.kern
++        if base_duration not in DURATION_NAMES:
++            base_duration = 1 << (max(int(base_duration), 1).bit_length() - 1)
+         duration_name = DURATION_NAMES[base_duration]
+         note.add_child(mxl.XMLType(value_=duration_name))
+     elif model_duration.fraction.numerator > 0:

@@ -1,0 +1,22 @@
+# homr come lo pubblichiamo (AGPL-3.0): le impronte di ciò che porta il repository pubblico di homr modificato.
+# Le righe con il percorso assoluto sono i file nell'immagine del servizio; un «*» deve trovare un file solo, quindi
+# questo elenco non è per sha256sum -c: lo legge homr/controlla_pubblicato.py, che l'aggiornamento del server lancia
+# sull'immagine nuova prima di ricreare i contenitori. Le righe con il percorso relativo sono solo del repository.
+# Tutte tornano con i file di main (tests/test_homr_pubblicato.py): chi cambia homr cambia anche questo elenco.
+# «# pubblicato:» si scrive solo dopo la spinta sul repository pubblico: il commit pubblicato e l'impronta
+# dell'elenco (python homr/controlla_pubblicato.py homr/pubblicato.sha256 --impronta-elenco).
+# repository:
+# pubblicato:
+84c6028df06e60b1aff158c9049d1876b22137144e319b61bacc41518842c4a9  /opt/homr/sorgente/homr-0.7.0-py3-none-any.whl
+d1ca331127f2d1ef2b810adc8ce42e15e2da93e49d00e4ecfb124baf5607bc56  /opt/homr/sorgente/music_xml_generator-l108.diff
+cb39be0dcf6c6a1651f4cd0bbbb223f81a6c9ac320fa9c2ef948ebde65245ff9  /opt/homr/sorgente/music_xml_generator-l128.diff
+ba135e22497a0b27b161093591d59468a7b40952b8bfb7b4e9057999287adce7  /opt/homr/venv/lib/python3*/site-packages/homr/music_xml_generator.py
+2871323c14a15ab14ad8ccca45c874c4bd63d89cb993d9c7cbff6e51fe78005e  /opt/homr/venv/bin/homr-orchestrami
+46e92a9e69d5c04c6566231057c48f7a1e6bf1323ec09c2626eef043d769a697  /opt/homr/LICENZE.md
+7e88fd0fd6dfefdf71939b9b13c4856bdcfd5115a5eeb54041cae368f8743545  /opt/homr/requisiti.lock
+2de26d50e0c0a308b10c1e8d9ad6a0865f7e5e641ef45fa6e03f4083444dffe4  /opt/homr/modelli.sha256
+f4ace102c3ce313a16412089b61fc75452af15390255d659c23e83ac6572906b  /opt/homr/licenze.py
+a6de0dc64ada3b5141517c0167b109dfc2adb3d1d8b27ff1745f337331b2a5f4  /opt/homr/venv/lib/python3*/site-packages/homr-0.7.0.dist-info/licenses/LICENSE
+0417698d362008852ce870b88b95d8731f92777c1cbc6cabb30c9b6c859b07bd  homr/cura_l108.py
+5f3ab1143e4d9370177663bfd0541bbe1ba417663a841b50ec7dad60aa7913d6  homr/cura_l128.py
+f8312bc4d4534b507ad1bddd01da103102e40b4e43ebae965aee20e3ebc10711  Dockerfile
